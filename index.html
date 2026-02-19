@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pittman Heating & Air | Seneca's Most Trusted Heating & Air</title>
+    <meta name="description" content="Seneca's Most Trusted Heating & Air. Serving Seneca and surrounding areas for 54+ years. Call 864-882-3215 today!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --secondary: #c9302c;
+            --accent: #f4a423;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.6; color: var(--dark); }
+        
+        .top-bar { background: var(--primary); color: white; padding: 8px 0; font-size: 14px; }
+        .top-bar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .top-bar a { color: white; text-decoration: none; }
+        .top-bar .badge { background: var(--secondary); padding: 4px 12px; border-radius: 20px; font-weight: 600; }
+        
+        nav { background: white; padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--primary); text-decoration: none; }
+        .logo span { color: var(--secondary); }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--secondary); }
+        
+        .cta-btn { background: var(--secondary); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; }
+        .cta-btn:hover { background: #a82824; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(201, 48, 44, 0.4); }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        .hero { background: linear-gradient(135deg, var(--primary) 0%, #2d5a8a 100%); color: white; padding: 80px 0; position: relative; overflow: hidden; }
+        .hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 48px; line-height: 1.2; margin-bottom: 20px; }
+        .hero h1 span { color: var(--accent); }
+        .hero p { font-size: 18px; opacity: 0.9; margin-bottom: 30px; }
+        .hero-stats { display: flex; gap: 40px; margin-top: 40px; }
+        .stat { text-align: center; }
+        .stat-number { font-size: 42px; font-weight: 700; color: var(--accent); }
+        .stat-label { font-size: 14px; opacity: 0.8; }
+        
+        .trust-section { background: var(--light); padding: 30px 0; border-bottom: 1px solid #e9ecef; }
+        .trust-badges { display: flex; justify-content: center; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .trust-badge { display: flex; align-items: center; gap: 10px; color: var(--gray); font-size: 14px; }
+        .trust-badge svg { width: 24px; height: 24px; fill: var(--primary); }
+        
+        .services { padding: 80px 0; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--primary); margin-bottom: 15px; }
+        .section-header p { color: var(--gray); max-width: 600px; margin: 0 auto; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card { background: white; border-radius: 16px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: all 0.3s; border: 2px solid transparent; }
+        .service-card:hover { transform: translateY(-5px); border-color: var(--secondary); }
+        .service-icon { width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary), #2d5a8a); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+        .service-icon svg { width: 30px; height: 30px; fill: white; }
+        .service-card h3 { font-size: 20px; margin-bottom: 10px; }
+        .service-card p { color: var(--gray); font-size: 15px; }
+        
+        .why-us { background: var(--primary); color: white; padding: 80px 0; }
+        .why-us .section-header h2 { color: white; }
+        .why-us .section-header p { color: rgba(255,255,255,0.8); }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
+        .why-card { text-align: center; padding: 30px 20px; }
+        .why-icon { width: 80px; height: 80px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+        .why-icon svg { width: 40px; height: 40px; fill: var(--accent); }
+        .why-card h3 { font-size: 18px; margin-bottom: 10px; }
+        .why-card p { font-size: 14px; opacity: 0.8; }
+        
+        .testimonials { padding: 80px 0; background: var(--light); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .testimonial-card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); }
+        .stars { color: var(--accent); font-size: 20px; margin-bottom: 15px; }
+        .testimonial-card > p { color: var(--gray); font-style: italic; margin-bottom: 20px; }
+        .testimonial-author { display: flex; align-items: center; gap: 15px; }
+        .author-avatar { width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; }
+        .author-info strong { display: block; color: var(--dark); }
+        .author-info span { font-size: 14px; color: var(--gray); }
+        
+        .cta-section { background: linear-gradient(135deg, var(--secondary), #e74c3c); color: white; padding: 60px 0; text-align: center; }
+        .cta-section h2 { font-family: 'Playfair Display', serif; font-size: 36px; margin-bottom: 15px; }
+        .cta-section p { font-size: 18px; opacity: 0.9; margin-bottom: 30px; }
+        .cta-section .cta-btn { background: white; color: var(--secondary); font-size: 18px; padding: 16px 32px; }
+        
+        .service-area { padding: 60px 0; }
+        .area-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; }
+        .area-tag { background: var(--light); padding: 10px 20px; border-radius: 25px; font-size: 14px; }
+        
+        footer { background: var(--dark); color: white; padding: 60px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-about .logo { color: white; margin-bottom: 15px; display: inline-block; }
+        .footer-about p { color: rgba(255,255,255,0.7); font-size: 14px; }
+        footer h4 { font-size: 16px; margin-bottom: 20px; color: var(--accent); }
+        footer ul { list-style: none; }
+        footer ul li { margin-bottom: 10px; }
+        footer a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; }
+        footer a:hover { color: white; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; text-align: center; color: rgba(255,255,255,0.5); font-size: 14px; }
+        
+        @media (max-width: 968px) {
+            .hero .container { grid-template-columns: 1fr; text-align: center; }
+            .hero h1 { font-size: 36px; }
+            .hero-stats { justify-content: center; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-links { display: none; }
+        }
+        @media (max-width: 600px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .trust-badges { flex-direction: column; gap: 20px; }
+            .hero-stats { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <span><strong>Serving Seneca & SC Since 1972</strong></span>
+            <span class="badge">🚨 24/7 Emergency Service</span>
+            <a href="tel:864-882-3215"><strong>📞 864-882-3215</strong></a>
+        </div>
+    </div>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">Pittman <span>Heating & Air</span></a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="tel:864-882-3215" class="cta-btn">📞 Call Now</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Seneca's Most <span>Trusted</span> Heating & Air</h1>
+                <p>For 54 years, Pittman Heating & Air has served Seneca and the surrounding area with reliable, honest service. When you need help, call the name your neighbors trust.</p>
+                <a href="tel:864-882-3215" class="cta-btn" style="font-size: 18px; padding: 16px 32px;">
+                    📞 864-882-3215 — Call or Text
+                </a>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">54+</div>
+                        <div class="stat-label">Years in Business</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">14K+</div>
+                        <div class="stat-label">Jobs Completed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Emergency Service</div>
+                    </div>
+                </div>
+            </div>
+            <div></div>
+        </div>
+    </section>
+
+    <section class="trust-section">
+        <div class="container">
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                    <span><strong>Licensed & Insured</strong></span>
+                </div>
+                <div class="trust-badge">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    <span><strong>Locally Owned</strong></span>
+                </div>
+                <div class="trust-badge">
+                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    <span><strong>Same-Day Service</strong></span>
+                </div>
+                <div class="trust-badge">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <span><strong>5-Star Rated</strong></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>From small repairs to major installations, we handle it all with the expertise that comes from 54 years of experience.</p>
+            </div>
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    </div>
+                    <h3>AC Repair & Installation</h3>
+                    <p>Fast, reliable air conditioning repair and new system installation.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    </div>
+                    <h3>Heating Services</h3>
+                    <p>Furnace repair, heat pump service, and heating system replacement.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    </div>
+                    <h3>Maintenance Plans</h3>
+                    <p>Keep your system running efficiently with regular tune-ups.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    </div>
+                    <h3>24/7 Emergency Service</h3>
+                    <p>Heating or cooling emergency? We're here around the clock.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us" id="why-us">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Seneca Chooses Pittman</h2>
+                <p>After 54 years, we've learned what matters most to our customers.</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    </div>
+                    <h3>Family-Owned</h3>
+                    <p>Real people who care about our reputation in this community.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                    </div>
+                    <h3>Honest Pricing</h3>
+                    <p>No surprise charges. We quote upfront and stick to it.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    </div>
+                    <h3>Fast Response</h3>
+                    <p>Most calls answered within an hour. Emergencies get priority.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                    </div>
+                    <h3>Guaranteed Work</h3>
+                    <p>We stand behind every job. If there's an issue, we make it right.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Customers Say</h2>
+                <p>Don't just take our word for it—hear from your neighbors.</p>
+            </div>
+            <div class="testimonials-grid">
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Excellent service! Professional, on-time, and fairly priced. Wouldn't call anyone else!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">HC</div>
+                        <div class="author-info">
+                            <strong>Happy Customer</strong>
+                            <span>Seneca</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Fast response, fair pricing, quality work. They've earned a customer for life."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SC</div>
+                        <div class="author-info">
+                            <strong>Satisfied Client</strong>
+                            <span>Seneca</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Need Help Today?</h2>
+            <p>Don't wait for that small problem to become a big disaster. Call Seneca's most trusted team.</p>
+            <a href="tel:864-882-3215" class="cta-btn">📞 864-882-3215</a>
+        </div>
+    </section>
+
+    
+    <section class="service-area">
+        <div class="container">
+            <div class="section-header">
+                <h2>Proudly Serving</h2>
+            </div>
+            <div class="area-list">
+                <span class="area-tag">Seneca</span>
+                <span class="area-tag">Simpsonville</span>
+                <span class="area-tag">Mauldin</span>
+                <span class="area-tag">Greer</span>
+                <span class="area-tag">Easley</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo">Pittman <span>Heating & Air</span></a>
+                    <p>Family-owned and operated since 1972. Licensed, insured, and committed to honest, quality service.</p>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">AC Repair & Installation</a></li>
+                        <li><a href="#">Heating Services</a></li>
+                        <li><a href="#">Maintenance Plans</a></li>
+                        <li><a href="#">24/7 Emergency Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:864-882-3215">864-882-3215</a></li>
+                        
+                        <li><a href="#">Seneca, SC </a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Hours</h4>
+                    <ul>
+                        <li>Mon-Fri: 7am - 6pm</li>
+                        <li>Sat: 8am - 2pm</li>
+                        <li>Emergency: 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Pittman Heating & Air. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
